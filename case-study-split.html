@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
     --bg:#0B0B0E;
@@ -418,6 +419,37 @@
     color:var(--ink-dim); font-family:'IBM Plex Sans',sans-serif; font-size:11px; letter-spacing:0.06em;
     max-width:1120px; margin:0 auto;
   }
+  @view-transition{ navigation:auto; }
+  ::view-transition-old(root), ::view-transition-new(root){ animation-duration:240ms; animation-timing-function:var(--ease); }
+  .js .rv{
+    opacity:0; transform:translateY(14px);
+    transition:opacity 650ms var(--ease), transform 650ms var(--ease);
+    transition-delay:var(--rv-d, 0ms);
+    will-change:opacity, transform;
+  }
+  .js .rv.rv-in{ opacity:1; transform:none; will-change:auto; }
+  @media (prefers-reduced-motion:reduce){
+    .js .rv, .js .rv.rv-in{ opacity:1; transform:none; transition:none; }
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none; }
+  }
+  @keyframes heroIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @keyframes sideIn{ from{ opacity:0; transform:translateX(-10px); } to{ opacity:1; transform:none; } }
+  .cs-hero .back-link, .cs-hero .eyebrow{ display:inline-block; }
+  .cs-hero .back-link, .cs-hero .eyebrow, .cs-hero h1, .cs-hero .lede, .cs-hero .meta-item{
+    animation:heroIn 750ms var(--ease) both;
+  }
+  .cs-hero .back-link{ animation-delay:60ms; }
+  .cs-hero .eyebrow{ animation-delay:140ms; }
+  .cs-hero h1{ animation-delay:220ms; }
+  .cs-hero .lede{ animation-delay:340ms; }
+  .cs-hero .meta-item:nth-child(1){ animation-delay:460ms; }
+  .cs-hero .meta-item:nth-child(2){ animation-delay:520ms; }
+  .cs-hero .meta-item:nth-child(3){ animation-delay:580ms; }
+  .cs-hero .meta-item:nth-child(4){ animation-delay:640ms; }
+  .cs-sidebar{ animation:sideIn 700ms var(--ease) 700ms both; }
+  @media (prefers-reduced-motion:reduce){
+    .cs-hero .back-link, .cs-hero .eyebrow, .cs-hero h1, .cs-hero .lede, .cs-hero .meta-item, .cs-sidebar{ animation:none; }
+  }
 </style>
     <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -589,8 +621,34 @@
               minimal disruption. The open question: would the condition feel like part of the
               branch, or just another setting attached to it?</p>
             <div class="proto-frame">
-              <img class="sketch-light" src="iteration1-light.jpg" alt="Sketch: Split node with Branch 1-4 outputs, each branch showing its own optional condition field (Country = UK)">
-              <img class="sketch-dark" src="iteration1-dark.jpg" alt="Sketch: Split node with Branch 1-4 outputs, each branch showing its own optional condition field (Country = UK)">
+              <svg class="wf" viewBox="0 0 800 500" role="img" aria-label="Wireframe: Split node with four output branches, each branch carrying its own optional condition (Country = UK)" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace" font-size="11" style="width:100%;height:auto;display:block;padding:14px;box-sizing:border-box">
+<style>
+.wf .f{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+.wf .s{fill:none;stroke:var(--ink);stroke-width:1.3}
+.wf .t{fill:var(--ink)} .wf .d{fill:var(--ink-dim)} .wf .a{fill:var(--gold)} .wf .sk{fill:rgba(var(--ink-rgb),.12)}
+.wf .ac{fill:none;stroke:var(--gold);stroke-width:1.5}
+.wf .dash{fill:none;stroke:var(--ink-dim);stroke-width:1.2;stroke-dasharray:4 3}
+.wf .ln{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+</style>
+<rect class="f" x="1" y="1" width="798" height="498" rx="8"/>
+<text class="t" x="24" y="34" font-size="12">PIPELINE</text><text class="d" x="94" y="34">/ Last modified 2hr ago</text>
+<rect class="f" x="620" y="20" width="48" height="22" rx="5"/><rect class="f" x="676" y="20" width="48" height="22" rx="5"/><rect class="ac" x="732" y="20" width="48" height="22" rx="5"/>
+<line class="f" x1="1" y1="56" x2="799" y2="56"/>
+<g class="sk"><rect x="24" y="80" width="14" height="14" rx="3"/><rect x="24" y="112" width="14" height="14" rx="3"/><rect x="24" y="144" width="14" height="14" rx="3"/><rect x="24" y="176" width="14" height="14" rx="3"/></g>
+<rect class="f" x="64" y="72" width="400" height="206" rx="6"/><text class="d" x="76" y="92">CANVAS</text>
+<rect class="s" x="84" y="140" width="56" height="28" rx="5"/><text class="t" x="112.0" y="158" text-anchor="middle">Source</text><path class="f" d="M140 154 H168"/><rect class="s" x="168" y="140" width="56" height="28" rx="5"/><text class="t" x="196.0" y="158" text-anchor="middle">Split</text><path class="f" d="M224 154 C250 154 250 116 280 116"/><path class="f" d="M224 154 C250 154 250 154 280 154"/><path class="f" d="M224 154 C250 154 250 192 280 192"/><path class="f" d="M224 154 C250 154 250 230 280 230"/><rect class="f" x="280" y="104" width="86" height="24" rx="12"/><text class="d" x="323" y="120" text-anchor="middle">Branch_1</text><rect class="f" x="280" y="142" width="86" height="24" rx="12"/><text class="d" x="323" y="158" text-anchor="middle">Branch_2</text><rect class="f" x="280" y="180" width="86" height="24" rx="12"/><text class="d" x="323" y="196" text-anchor="middle">Branch_3</text><rect class="f" x="280" y="218" width="86" height="24" rx="12"/><text class="d" x="323" y="234" text-anchor="middle">Branch_4</text>
+<rect class="f" x="64" y="292" width="400" height="184" rx="6"/><text class="d" x="76" y="312">TABLE AREA</text>
+<g class="sk"><rect x="76" y="328" width="376" height="8" rx="2"/><rect x="76" y="350" width="300" height="8" rx="2"/><rect x="76" y="372" width="340" height="8" rx="2"/></g>
+<rect class="f" x="488" y="72" width="292" height="404" rx="6"/>
+<text class="t" x="504" y="96">SPLIT</text><text class="d" x="764" y="96" text-anchor="end">x</text>
+<rect class="dash" x="504" y="108" width="260" height="54" rx="6"/><text class="d" x="518" y="128">Default</text>
+<rect class="s" x="504" y="176" width="260" height="170" rx="6"/>
+<text class="t" x="518" y="198">Branch_1</text><text class="d" x="750" y="198" text-anchor="end">Clear</text>
+<line class="f" x1="504" y1="208" x2="764" y2="208"/>
+<text class="d" x="518" y="228">Condition (optional)</text><rect class="f" x="518" y="238" width="232" height="26" rx="5"/><text class="d" x="528" y="255.0">Country</text><text class="d" x="738" y="255.0" text-anchor="end">v</text><rect class="f" x="518" y="274" width="62" height="26" rx="5"/><text class="d" x="528" y="291.0">=</text><text class="d" x="568" y="291.0" text-anchor="end">v</text><rect class="f" x="588" y="274" width="162" height="26" rx="5"/><text class="d" x="598" y="291.0">UK</text>
+<text class="d" x="518" y="326">...</text>
+<text class="a" x="504" y="372">+ Add branch</text>
+</svg>
             </div>
 
             <h3>02. Rule first</h3>
@@ -598,8 +656,27 @@
               experience started behaving like a rules engine, introducing a second mental model
               into a product where users already think in nodes, connections, and branches.</p>
             <div class="proto-frame">
-              <img class="sketch-light" src="iteration3-light.jpg" alt="Sketch: Routing Logic panel with a full IF, ELSE IF, ELSE conditional chain driving routing">
-              <img class="sketch-dark" src="iteration3-dark.jpg" alt="Sketch: Routing Logic panel with a full IF, ELSE IF, ELSE conditional chain driving routing">
+              <svg class="wf" viewBox="0 0 800 500" role="img" aria-label="Wireframe: Routing Logic panel with a full IF, ELSE IF, ELSE conditional chain" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace" font-size="11" style="width:100%;height:auto;display:block;padding:14px;box-sizing:border-box">
+<style>
+.wf .f{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+.wf .s{fill:none;stroke:var(--ink);stroke-width:1.3}
+.wf .t{fill:var(--ink)} .wf .d{fill:var(--ink-dim)} .wf .a{fill:var(--gold)} .wf .sk{fill:rgba(var(--ink-rgb),.12)}
+.wf .ac{fill:none;stroke:var(--gold);stroke-width:1.5}
+.wf .dash{fill:none;stroke:var(--ink-dim);stroke-width:1.2;stroke-dasharray:4 3}
+.wf .ln{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+</style>
+<rect class="f" x="1" y="1" width="798" height="498" rx="8"/>
+<text class="t" x="24" y="34" font-size="12">PIPELINE</text><text class="d" x="94" y="34">/ customer_records</text>
+<rect class="f" x="620" y="20" width="48" height="22" rx="5"/><rect class="f" x="676" y="20" width="48" height="22" rx="5"/><rect class="ac" x="732" y="20" width="48" height="22" rx="5"/>
+<line class="f" x1="1" y1="56" x2="799" y2="56"/>
+<g class="sk"><rect x="24" y="80" width="14" height="14" rx="3"/><rect x="24" y="112" width="14" height="14" rx="3"/><rect x="24" y="144" width="14" height="14" rx="3"/><rect x="24" y="176" width="14" height="14" rx="3"/></g>
+<rect class="f" x="64" y="72" width="400" height="206" rx="6"/><text class="d" x="76" y="92">CANVAS</text>
+<rect class="s" x="84" y="140" width="56" height="28" rx="5"/><text class="t" x="112.0" y="158" text-anchor="middle">Source</text><path class="f" d="M140 154 H168"/><rect class="s" x="168" y="140" width="56" height="28" rx="5"/><text class="t" x="196.0" y="158" text-anchor="middle">Split</text><path class="f" d="M224 154 C250 154 250 116 280 116"/><path class="f" d="M224 154 C250 154 250 154 280 154"/><path class="f" d="M224 154 C250 154 250 192 280 192"/><path class="ac" d="M224 154 C250 154 250 230 280 230"/><rect class="f" x="280" y="104" width="86" height="24" rx="12"/><text class="d" x="323" y="120" text-anchor="middle">Out_1</text><rect class="f" x="280" y="142" width="86" height="24" rx="12"/><text class="d" x="323" y="158" text-anchor="middle">Out_2</text><rect class="f" x="280" y="180" width="86" height="24" rx="12"/><text class="d" x="323" y="196" text-anchor="middle">Out_3</text><rect class="dash" x="280" y="218" width="86" height="24" rx="12"/><text class="a" x="323" y="234" text-anchor="middle">Default</text>
+<rect class="f" x="64" y="292" width="400" height="184" rx="6"/><text class="d" x="76" y="312">TABLE AREA</text>
+<g class="sk"><rect x="76" y="328" width="376" height="8" rx="2"/><rect x="76" y="350" width="300" height="8" rx="2"/><rect x="76" y="372" width="340" height="8" rx="2"/></g>
+<rect class="f" x="488" y="72" width="292" height="404" rx="6"/>
+<text class="t" x="504" y="96">ROUTING LOGIC</text><rect class="s" x="504" y="108" width="260" height="132" rx="6"/><text class="t" x="518" y="128">IF</text><line class="f" x1="504" y1="136" x2="764" y2="136"/><text class="d" x="518" y="154">Condition</text><rect class="f" x="518" y="160" width="232" height="22" rx="5"/><text class="d" x="528" y="175.0">Select column</text><text class="d" x="738" y="175.0" text-anchor="end">v</text><rect class="f" x="518" y="188" width="62" height="22" rx="5"/><text class="d" x="568" y="203.0" text-anchor="end">v</text><rect class="f" x="588" y="188" width="162" height="22" rx="5"/><text class="d" x="518" y="228">THEN route to</text><rect class="f" x="504" y="252" width="260" height="104" rx="6"/><text class="t" x="518" y="272">ELSE IF</text><line class="f" x1="504" y1="280" x2="764" y2="280"/><rect class="f" x="518" y="288" width="232" height="22" rx="5"/><text class="d" x="528" y="303.0">Condition</text><text class="d" x="738" y="303.0" text-anchor="end">v</text><rect class="f" x="518" y="316" width="62" height="22" rx="5"/><text class="d" x="568" y="331.0" text-anchor="end">v</text><rect class="f" x="588" y="316" width="162" height="22" rx="5"/><text class="d" x="598" y="331.0">value</text><rect class="f" x="504" y="366" width="260" height="38" rx="6"/><text class="t" x="518" y="390">ELSE</text><text class="a" x="504" y="436">+ Add ELSE IF</text>
+</svg>
             </div>
 
             <h3>03. Rules and outputs as separate concepts</h3>
@@ -607,12 +684,50 @@
               in practice it pushed the decision away from the canvas, the place users were
               already using to understand their pipeline.</p>
             <div class="proto-frame">
-              <img class="sketch-light" src="iteration2-light.jpg" alt="Sketch: Output Branches list shown separately above a distinct Routing Rules section">
-              <img class="sketch-dark" src="iteration2-dark.jpg" alt="Sketch: Output Branches list shown separately above a distinct Routing Rules section">
+              <svg class="wf" viewBox="0 0 800 500" role="img" aria-label="Wireframe: Output Branches listed separately above a distinct Routing Rules section" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace" font-size="11" style="width:100%;height:auto;display:block;padding:14px;box-sizing:border-box">
+<style>
+.wf .f{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+.wf .s{fill:none;stroke:var(--ink);stroke-width:1.3}
+.wf .t{fill:var(--ink)} .wf .d{fill:var(--ink-dim)} .wf .a{fill:var(--gold)} .wf .sk{fill:rgba(var(--ink-rgb),.12)}
+.wf .ac{fill:none;stroke:var(--gold);stroke-width:1.5}
+.wf .dash{fill:none;stroke:var(--ink-dim);stroke-width:1.2;stroke-dasharray:4 3}
+.wf .ln{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+</style>
+<rect class="f" x="1" y="1" width="798" height="498" rx="8"/>
+<text class="t" x="24" y="34" font-size="12">PIPELINE</text><text class="d" x="94" y="34">/ customer_records</text>
+<rect class="f" x="620" y="20" width="48" height="22" rx="5"/><rect class="f" x="676" y="20" width="48" height="22" rx="5"/><rect class="ac" x="732" y="20" width="48" height="22" rx="5"/>
+<line class="f" x1="1" y1="56" x2="799" y2="56"/>
+<g class="sk"><rect x="24" y="80" width="14" height="14" rx="3"/><rect x="24" y="112" width="14" height="14" rx="3"/><rect x="24" y="144" width="14" height="14" rx="3"/><rect x="24" y="176" width="14" height="14" rx="3"/></g>
+<rect class="f" x="64" y="72" width="400" height="206" rx="6"/><text class="d" x="76" y="92">CANVAS</text>
+<rect class="s" x="84" y="140" width="56" height="28" rx="5"/><text class="t" x="112.0" y="158" text-anchor="middle">Source</text><path class="f" d="M140 154 H168"/><rect class="s" x="168" y="140" width="56" height="28" rx="5"/><text class="t" x="196.0" y="158" text-anchor="middle">Split</text><path class="f" d="M224 154 C250 154 250 116 280 116"/><path class="f" d="M224 154 C250 154 250 154 280 154"/><path class="f" d="M224 154 C250 154 250 192 280 192"/><path class="ac" d="M224 154 C250 154 250 230 280 230"/><rect class="f" x="280" y="104" width="86" height="24" rx="12"/><text class="d" x="323" y="120" text-anchor="middle">Branch_1</text><rect class="f" x="280" y="142" width="86" height="24" rx="12"/><text class="d" x="323" y="158" text-anchor="middle">Branch_2</text><rect class="f" x="280" y="180" width="86" height="24" rx="12"/><text class="d" x="323" y="196" text-anchor="middle">Branch_3</text><rect class="dash" x="280" y="218" width="86" height="24" rx="12"/><text class="a" x="323" y="234" text-anchor="middle">Default</text>
+<rect class="f" x="64" y="292" width="400" height="184" rx="6"/><text class="d" x="76" y="312">TABLE AREA</text>
+<g class="sk"><rect x="76" y="328" width="376" height="8" rx="2"/><rect x="76" y="350" width="300" height="8" rx="2"/><rect x="76" y="372" width="340" height="8" rx="2"/></g>
+<rect class="f" x="488" y="72" width="292" height="404" rx="6"/>
+<text class="t" x="504" y="96">OUTPUT BRANCHES</text><rect class="f" x="504" y="108" width="260" height="26" rx="5"/><text class="d" x="752" y="125" text-anchor="end">x</text><rect class="f" x="504" y="142" width="260" height="26" rx="5"/><text class="d" x="752" y="159" text-anchor="end">x</text><rect class="f" x="504" y="176" width="260" height="26" rx="5"/><text class="d" x="752" y="193" text-anchor="end">x</text><text class="a" x="504" y="224">+ Add branch</text><rect class="dash" x="504" y="236" width="260" height="26" rx="5"/><text class="d" x="516" y="253">Default</text><text class="d" x="752" y="253" text-anchor="end">auto</text><line class="f" x1="488" y1="282" x2="780" y2="282"/><text class="t" x="504" y="306">ROUTING RULES</text><rect class="s" x="504" y="318" width="260" height="140" rx="6"/><text class="t" x="518" y="342">Rule 1</text><text class="d" x="752" y="342" text-anchor="end">x</text><text class="d" x="518" y="368">IF</text><rect class="f" x="518" y="376" width="232" height="24" rx="5"/><text class="d" x="518" y="422">THEN</text><rect class="f" x="518" y="430" width="232" height="20" rx="5"/>
+</svg>
             </div>
             <div class="proto-frame" style="margin-top:14px;">
-              <img class="sketch-light" src="iteration2b-light.jpg" alt="Sketch: refined Routing Rules panel with Rule 1, IF Country = UK, THEN route to UK_records">
-              <img class="sketch-dark" src="iteration2b-dark.jpg" alt="Sketch: refined Routing Rules panel with Rule 1, IF Country = UK, THEN route to UK_records">
+              <svg class="wf" viewBox="0 0 800 500" role="img" aria-label="Wireframe: refined Routing Rules panel with Rule 1, IF Country = UK, THEN route to UK_records, and an Unmatched records default" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono',monospace" font-size="11" style="width:100%;height:auto;display:block;padding:14px;box-sizing:border-box">
+<style>
+.wf .f{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+.wf .s{fill:none;stroke:var(--ink);stroke-width:1.3}
+.wf .t{fill:var(--ink)} .wf .d{fill:var(--ink-dim)} .wf .a{fill:var(--gold)} .wf .sk{fill:rgba(var(--ink-rgb),.12)}
+.wf .ac{fill:none;stroke:var(--gold);stroke-width:1.5}
+.wf .dash{fill:none;stroke:var(--ink-dim);stroke-width:1.2;stroke-dasharray:4 3}
+.wf .ln{fill:none;stroke:rgba(var(--ink-rgb),.34);stroke-width:1.2}
+</style>
+<rect class="f" x="1" y="1" width="798" height="498" rx="8"/>
+<text class="t" x="24" y="34" font-size="12">PIPELINE</text><text class="d" x="94" y="34">/ customer_records</text>
+<rect class="f" x="620" y="20" width="48" height="22" rx="5"/><rect class="f" x="676" y="20" width="48" height="22" rx="5"/><rect class="ac" x="732" y="20" width="48" height="22" rx="5"/>
+<line class="f" x1="1" y1="56" x2="799" y2="56"/>
+<g class="sk"><rect x="24" y="80" width="14" height="14" rx="3"/><rect x="24" y="112" width="14" height="14" rx="3"/><rect x="24" y="144" width="14" height="14" rx="3"/><rect x="24" y="176" width="14" height="14" rx="3"/></g>
+<rect class="f" x="64" y="72" width="400" height="206" rx="6"/><text class="d" x="76" y="92">CANVAS</text>
+<rect class="s" x="84" y="140" width="56" height="28" rx="5"/><text class="t" x="112.0" y="158" text-anchor="middle">Source</text><path class="f" d="M140 154 H156"/><rect class="s" x="156" y="140" width="96" height="28" rx="5"/><text class="t" x="204.0" y="158" text-anchor="middle">Cond. Router</text><path class="f" d="M252 154 C270 154 270 116 292 116"/><path class="f" d="M252 154 H292"/><path class="f" d="M252 154 C270 154 270 192 292 192"/><rect class="f" x="292" y="104" width="86" height="24" rx="12"/><text class="d" x="335" y="120" text-anchor="middle">Out_1</text><rect class="f" x="292" y="142" width="86" height="24" rx="12"/><text class="d" x="335" y="158" text-anchor="middle">Out_2</text><rect class="f" x="292" y="180" width="86" height="24" rx="12"/><text class="d" x="335" y="196" text-anchor="middle">Out_3</text>
+<rect class="f" x="64" y="292" width="400" height="184" rx="6"/><text class="d" x="76" y="312">TABLE AREA</text>
+<g class="sk"><rect x="76" y="328" width="376" height="8" rx="2"/><rect x="76" y="350" width="300" height="8" rx="2"/><rect x="76" y="372" width="340" height="8" rx="2"/></g>
+<rect class="f" x="488" y="72" width="292" height="404" rx="6"/>
+<text class="t" x="504" y="96">ROUTING RULES</text><rect class="s" x="504" y="108" width="260" height="196" rx="6"/><text class="t" x="518" y="130">Rule 1</text><text class="d" x="750" y="130" text-anchor="end">x</text><text class="d" x="518" y="152">IF</text><rect class="f" x="518" y="158" width="232" height="26" rx="5"/><text class="d" x="528" y="175.0">Country</text><text class="d" x="738" y="175.0" text-anchor="end">v</text><rect class="f" x="518" y="192" width="62" height="26" rx="5"/><text class="d" x="528" y="209.0">=</text><text class="d" x="568" y="209.0" text-anchor="end">v</text><rect class="f" x="588" y="192" width="162" height="26" rx="5"/><text class="d" x="598" y="209.0">UK</text><text class="d" x="518" y="244">THEN route to</text><rect class="f" x="518" y="252" width="232" height="26" rx="5"/><text class="d" x="528" y="269.0">UK_records</text><text class="d" x="738" y="269.0" text-anchor="end">v</text><text class="a" x="504" y="332">+ Add rule</text><rect class="dash" x="504" y="348" width="260" height="76" rx="6"/><text class="t" x="518" y="370">UNMATCHED RECORDS</text><text class="a" x="518" y="396">ELSE</text><text class="d" x="552" y="396">&#8594; Default output</text>
+</svg>
             </div>
           </section>
 
@@ -821,23 +936,43 @@
   });
   const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
-  if('IntersectionObserver' in window && sections.length){
-    const spy = new IntersectionObserver((entries) => {
-      let best = null;
-      entries.forEach(entry => {
-        if(entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)){
-          best = entry;
-        }
-      });
-      if(best){
-        Object.values(sidebarLinks).forEach(link => link && link.classList.remove('active'));
-        const active = sidebarLinks[best.target.id];
-        if(active) active.classList.add('active');
-      }
-    }, { threshold: [0.2, 0.4, 0.6], rootMargin: '-100px 0px -50% 0px' });
-    sections.forEach(section => spy.observe(section));
+  // Active = the last section whose top has passed a line 140px below the viewport top.
+  // (IntersectionObserver ratios fail here: long sections never reach a 20% ratio.)
+  const spyLine = 140;
+  let spyTicking = false;
+  function updateSpy(){
+    spyTicking = false;
+    let current = sections[0];
+    sections.forEach(s => { if(s.getBoundingClientRect().top <= spyLine) current = s; });
+    // at the very bottom of the page, the last section wins
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    Object.values(sidebarLinks).forEach(l => l && l.classList.remove('active'));
+    const link = current && sidebarLinks[current.id];
+    if(link) link.classList.add('active');
   }
+  function onSpyScroll(){ if(!spyTicking){ spyTicking = true; requestAnimationFrame(updateSpy); } }
+  window.addEventListener('scroll', onSpyScroll, { passive:true });
+  window.addEventListener('resize', onSpyScroll);
+  updateSpy();
 </script>
-
+</script>
+<script>
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = document.querySelectorAll('.cs-section > *, .cs-section .proto-frame');
+    items.forEach(function(el){ el.classList.add('rv'); });
+    if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('rv-in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      var n = 0;
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.style.setProperty('--rv-d', (n++ * 60) + 'ms');
+        e.target.classList.add('rv-in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
 </body>
 </html>

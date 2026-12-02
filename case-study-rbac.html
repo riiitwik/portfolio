@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
     --bg:#0B0B0E;
@@ -325,6 +326,37 @@
     color:var(--ink-dim); font-family:'IBM Plex Sans',sans-serif; font-size:11px; letter-spacing:0.06em;
     max-width:1120px; margin:0 auto;
   }
+  @view-transition{ navigation:auto; }
+  ::view-transition-old(root), ::view-transition-new(root){ animation-duration:240ms; animation-timing-function:var(--ease); }
+  .js .rv{
+    opacity:0; transform:translateY(14px);
+    transition:opacity 650ms var(--ease), transform 650ms var(--ease);
+    transition-delay:var(--rv-d, 0ms);
+    will-change:opacity, transform;
+  }
+  .js .rv.rv-in{ opacity:1; transform:none; will-change:auto; }
+  @media (prefers-reduced-motion:reduce){
+    .js .rv, .js .rv.rv-in{ opacity:1; transform:none; transition:none; }
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none; }
+  }
+  @keyframes heroIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+  @keyframes sideIn{ from{ opacity:0; transform:translateX(-10px); } to{ opacity:1; transform:none; } }
+  .cs-hero .back-link, .cs-hero .eyebrow{ display:inline-block; }
+  .cs-hero .back-link, .cs-hero .eyebrow, .cs-hero h1, .cs-hero .lede, .cs-hero .meta-item{
+    animation:heroIn 750ms var(--ease) both;
+  }
+  .cs-hero .back-link{ animation-delay:60ms; }
+  .cs-hero .eyebrow{ animation-delay:140ms; }
+  .cs-hero h1{ animation-delay:220ms; }
+  .cs-hero .lede{ animation-delay:340ms; }
+  .cs-hero .meta-item:nth-child(1){ animation-delay:460ms; }
+  .cs-hero .meta-item:nth-child(2){ animation-delay:520ms; }
+  .cs-hero .meta-item:nth-child(3){ animation-delay:580ms; }
+  .cs-hero .meta-item:nth-child(4){ animation-delay:640ms; }
+  .cs-sidebar{ animation:sideIn 700ms var(--ease) 700ms both; }
+  @media (prefers-reduced-motion:reduce){
+    .cs-hero .back-link, .cs-hero .eyebrow, .cs-hero h1, .cs-hero .lede, .cs-hero .meta-item, .cs-sidebar{ animation:none; }
+  }
 </style>
     <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -605,23 +637,42 @@
   });
   const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
-  if('IntersectionObserver' in window && sections.length){
-    const spy = new IntersectionObserver((entries) => {
-      let best = null;
-      entries.forEach(entry => {
-        if(entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)){
-          best = entry;
-        }
-      });
-      if(best){
-        Object.values(sidebarLinks).forEach(link => link && link.classList.remove('active'));
-        const active = sidebarLinks[best.target.id];
-        if(active) active.classList.add('active');
-      }
-    }, { threshold: [0.2, 0.4, 0.6], rootMargin: '-100px 0px -50% 0px' });
-    sections.forEach(section => spy.observe(section));
+  // Active = the last section whose top has passed a line 140px below the viewport top.
+  // (IntersectionObserver ratios fail here: long sections never reach a 20% ratio.)
+  const spyLine = 140;
+  let spyTicking = false;
+  function updateSpy(){
+    spyTicking = false;
+    let current = sections[0];
+    sections.forEach(s => { if(s.getBoundingClientRect().top <= spyLine) current = s; });
+    // at the very bottom of the page, the last section wins
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    Object.values(sidebarLinks).forEach(l => l && l.classList.remove('active'));
+    const link = current && sidebarLinks[current.id];
+    if(link) link.classList.add('active');
   }
+  function onSpyScroll(){ if(!spyTicking){ spyTicking = true; requestAnimationFrame(updateSpy); } }
+  window.addEventListener('scroll', onSpyScroll, { passive:true });
+  window.addEventListener('resize', onSpyScroll);
+  updateSpy();
 </script>
-
+<script>
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = document.querySelectorAll('.cs-section > *, .cs-section .proto-frame');
+    items.forEach(function(el){ el.classList.add('rv'); });
+    if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('rv-in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      var n = 0;
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.style.setProperty('--rv-d', (n++ * 60) + 'ms');
+        e.target.classList.add('rv-in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
 </body>
 </html>

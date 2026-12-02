@@ -29,4 +29,4 @@ The portfolio is a static HTML/CSS/JavaScript site. The Ask page uses a server-s
 
 For a Cloudflare Pages deployment, configure `ANTHROPIC_API_KEY` and, optionally, `CONTACT_PHONE` as server-side environment variables. For local Pages Functions development, copy `.dev.vars.example` to `.dev.vars` and add your key and optional phone number. GitHub Pages alone cannot run the Ask API or the `/ask` server route.
 
-The local Express server loads the Ask bot's source material from `knowledge.md`; that file is not served as a public static file. Keep `.env` and `.dev.vars` private; both are git-ignored. The Ask endpoints stream replies and use `CONTACT_PHONE` only in the out-of-scope fallback.
+The local Express server loads the Ask bot's source material from `knowledge.md` and `faq-notes.md`; those files are not served as public static files. Keep `.env` and `.dev.vars` private; both are git-ignored. The Ask endpoints stream replies and use `CONTACT_PHONE` only in the out-of-scope fallback.

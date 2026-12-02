@@ -94,6 +94,8 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
 .msg{max-width:82%;padding:11px 15px;border-radius:14px;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.user{align-self:flex-end;border:1px solid var(--accent-dim)}
 .msg.bot{align-self:flex-start;background:var(--raised)}
+.msg.bot a{color:var(--accent)}
+.msg.bot a:hover{text-decoration:underline}
 .bot-line{display:block;animation:line-reveal 300ms var(--ease) both;animation-delay:var(--line-delay,0ms)}
 @keyframes line-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .bot-wrap{align-self:flex-start;max-width:92%;display:flex;flex-direction:column;gap:12px}
@@ -477,8 +479,42 @@ renderChips();
 renderHistory();
 function addUser(t){log.appendChild(el('div','msg user',t));scroll()}
 function scroll(){log.scrollTop=log.scrollHeight}
+function escapeHTML(text){
+  return text.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function renderLinkedText(element,text,linkPhone=false){
+  element.innerHTML=escapeHTML(text);
+  const pattern=/(https?:\/\/[^\s<>]+)|(www\.[^\s<>]+)|([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})|(\+\d{1,3}[\s.-]?(?:\(?\d[\d\s().-]*\d))/gi;
+  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    const source=node.textContent||'',fragment=document.createDocumentFragment();
+    let offset=0;
+    for(const match of source.matchAll(pattern)){
+      const raw=match[0];
+      if(match[4]&&!linkPhone)continue;
+      const label=match[1]||match[2]||match[3]||match[4];
+      const linked=match[4]?label:label.replace(/[.,)?]+$/,'');
+      if(!linked)continue;
+      const start=match.index;
+      fragment.append(source.slice(offset,start));
+      const anchor=document.createElement('a');
+      anchor.textContent=linked;
+      anchor.href=match[3]?`mailto:${linked}`:match[4]?`tel:${linked.replace(/[^+\d]/g,'')}`:linked.startsWith('www.')?`https://${linked}`:linked;
+      if(!match[3]&&!match[4]){anchor.target='_blank';anchor.rel='noopener noreferrer'}
+      fragment.append(anchor,raw.slice(linked.length));
+      offset=start+raw.length;
+    }
+    if(offset===0)return;
+    fragment.append(source.slice(offset));
+    node.replaceWith(fragment);
+  });
+}
 function addBot(text,card){
-  const w=el('div','bot-wrap');w.appendChild(el('div','msg bot',text));appendCaseCard(w,card);
+  const w=el('div','bot-wrap'),message=el('div','msg bot');
+  renderLinkedText(message,text,text.startsWith('Oops! Out of syllabus.'));
+  w.appendChild(message);appendCaseCard(w,card);
   log.appendChild(w);scroll();
 }
 function appendCaseCard(w,card){
@@ -496,6 +532,8 @@ function addStreamingBot(){
   return message;
 }
 function revealSentences(message,state,text,flush=false){
+  state.fullText+=text;
+  state.linkPhone=state.fullText.startsWith('Oops! Out of syllabus.');
   state.pending+=text;
   while(true){
     const boundary=/[.!?](?:["')\]]*)?(?=\s)/.exec(state.pending);
@@ -509,7 +547,8 @@ function revealSentences(message,state,text,flush=false){
 function appendSentence(message,state,text){
   const sentence=text.trim();
   if(!sentence)return;
-  const line=el('span','bot-line',sentence);
+  const line=el('span','bot-line');
+  renderLinkedText(line,sentence,state.linkPhone);
   line.style.setProperty('--line-delay',`${state.count*100}ms`);
   state.count++;message.appendChild(line);scroll();
 }
@@ -543,7 +582,8 @@ async function readEventStream(response,onText){
   return card;
 }
 function addError(text){
-  const message=el('div','msg bot',text);
+  const message=el('div','msg bot');
+  renderLinkedText(message,text,text.startsWith('Oops! Out of syllabus.'));
   message.setAttribute('role','alert');
   log.appendChild(message);scroll();
 }
@@ -555,7 +595,7 @@ async function ask(text){
   addUser(text);history.push({role:'user',content:text});persistActiveConversation();
   const ty=el('div','msg bot');ty.innerHTML='<span class="typing" aria-label="Thinking"><span></span><span></span><span></span></span>';log.appendChild(ty);scroll();
   let reply='',errorMessage=null,card=null,streamMessage=null;
-  const sentenceState={pending:'',count:0};
+  const sentenceState={pending:'',count:0,fullText:'',linkPhone:false};
   try{
     const requestHistory=history.map(({role,content})=>({role,content}));
     const response=await fetch(ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:requestHistory})});
