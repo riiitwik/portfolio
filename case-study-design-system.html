@@ -129,6 +129,16 @@
   .meta dd { font-size: 15.5px; }
 
   .wide { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .video-frame{
+    width:100%;
+    aspect-ratio:16/9;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  .video-frame video{ width:100%; height:100%; display:block; }
+  .video-note{ margin-top:10px; font-size:13px; line-height:1.55; color:var(--muted); }
   figure.shot { border-radius: 20px; overflow: hidden; }
   figure.shot img { width: 100%; }
   figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
@@ -306,6 +316,7 @@
     <aside class="rail" aria-label="On this page">
       <span class="rail-title">Contents</span>
       <ol id="spy">
+        <li><a href="#summary">Summary</a></li>
         <li><a href="#overview">Overview</a></li>
         <li><a href="#problem">Why we built it</a></li>
         <li><a href="#approach">Approach</a></li>
@@ -320,6 +331,15 @@
     </aside>
 
     <div class="content">
+      <section class="block video-block" id="summary">
+        <p class="eyebrow">Summary</p>
+        <h2>The system in about a minute</h2>
+        <div class="video-frame">
+          <video id="sumVideo" controls playsinline preload="metadata" aria-label="Animated summary of this case study, with voiceover"></video>
+        </div>
+        <p class="video-note">Voiceover. Captions on screen.</p>
+      </section>
+
       <section class="block" id="overview" style="padding-top:48px">
         <span class="num">01</span>
         <h2>More than a component library</h2>
@@ -496,6 +516,50 @@
     }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   })();
+</script>
+<script>
+  try {
+    const video = document.getElementById('sumVideo');
+    const root = document.documentElement;
+    const sourceForTheme = theme => {
+      const filename = theme === 'light' ? 'design-system-light.mp4' : 'design-system-dark.mp4';
+      return window.location.protocol === 'file:' ? 'videos/' + filename : '/videos/' + filename;
+    };
+    const initialSource = sourceForTheme(root.getAttribute('data-theme'));
+    let switchSequence = 0;
+    video.src = initialSource;
+    const themeObserver = new MutationObserver(() => {
+      try {
+        const currentTime = video.currentTime;
+        const wasPaused = video.paused;
+        const nextSource = sourceForTheme(root.getAttribute('data-theme'));
+        if(video.getAttribute('src') === nextSource) return;
+        const switchId = ++switchSequence;
+        video.addEventListener('loadedmetadata', () => {
+          try {
+            if(switchId !== switchSequence) return;
+            video.currentTime = Math.min(currentTime, video.duration || currentTime);
+            const resumePlayback = () => {
+              if(switchId === switchSequence && !wasPaused) {
+                video.play().catch(error => console.error('Unable to resume summary video after theme change:', error));
+              }
+            };
+            if(video.seeking) video.addEventListener('seeked', resumePlayback, { once:true });
+            else resumePlayback();
+          } catch(error) {
+            console.error('Unable to restore summary video playback after theme change:', error);
+          }
+        }, { once:true });
+        video.src = nextSource;
+        video.load();
+      } catch(error) {
+        console.error('Unable to switch summary video theme:', error);
+      }
+    });
+    themeObserver.observe(root, { attributes:true, attributeFilter:['data-theme'] });
+  } catch(error) {
+    console.error('Unable to initialize summary video:', error);
+  }
 </script>
 <script>
   (function(){

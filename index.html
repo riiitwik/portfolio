@@ -303,13 +303,13 @@
   .hero-meta > div{ --d:0; }
   html.js header,
   html.js #particle-canvas,
-  html.js #hero .hero-fade-up,
+  html.js #hero .hero-fade-up:not(.hero-scroll),
   html.js #hero .hero-heading-text,
   html.js #hero .hero-meta::before,
   html.js #hero .hero-meta > div{
     opacity:0;
   }
-  html.js #hero .hero-fade-up{ transform:translateY(12px); }
+  html.js #hero .hero-fade-up:not(.hero-scroll){ transform:translateY(12px); }
   html.js #hero .hero-heading-text{ transform:translateY(105%); }
   html.js #hero .hero-meta::before{ transform:scaleX(0); }
   html.hero-in header{
@@ -318,7 +318,7 @@
   html.hero-in #particle-canvas{
     animation:heroCanvasFade 1200ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) * 1ms) forwards;
   }
-  html.hero-in #hero .hero-fade-up{
+  html.hero-in #hero .hero-fade-up:not(.hero-scroll){
     animation:heroFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) * 1ms) forwards;
   }
   html.hero-in #hero .hero-heading-text{
@@ -326,9 +326,6 @@
   }
   html.hero-in #hero .hero-meta::before{
     animation:heroRuleDraw 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) * 1ms) forwards;
-  }
-  html.hero-in #hero .hero-scroll.is-bouncing{
-    animation:scrollBounce 2.2s ease-in-out infinite;
   }
   @keyframes heroFade{
     from{ opacity:0; }
@@ -373,8 +370,7 @@
     transition:border-color 300ms var(--ease), color 300ms var(--ease);
     --d:1100;
   }
-  html:not(.js) #hero .hero-scroll,
-  .hero-scroll.is-bouncing{ animation:scrollBounce 2.2s ease-in-out infinite; }
+  .hero-scroll{ animation:scrollBounce 2.2s ease-in-out infinite; }
   .hero-scroll:hover{ border-color:var(--gold); color:var(--gold); }
   .hero-scroll svg{ width:16px; height:16px; }
   @keyframes scrollBounce{
@@ -923,9 +919,6 @@
   const clearHeroWillChange = (event) => {
     if(!(event.target instanceof HTMLElement) || !event.animationName.startsWith('hero')) return;
     event.target.style.willChange = '';
-    if(event.type === 'animationend' && event.animationName === 'heroFadeUp' && event.target.matches('.hero-scroll')){
-      event.target.classList.add('is-bouncing');
-    }
   };
   document.addEventListener('animationstart', (event) => {
     if(!(event.target instanceof HTMLElement) || !event.animationName.startsWith('hero')) return;

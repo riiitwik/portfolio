@@ -218,6 +218,16 @@
   }
   .cs-section p:last-child{ margin-bottom:0; }
   .cs-section p strong{ color:var(--ink); font-weight:600; }
+  .video-frame{
+    width:100%;
+    aspect-ratio:16/9;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--bg);
+  }
+  .video-frame video{ width:100%; height:100%; display:block; }
+  .video-note{ margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-dim); }
 
   .plain-list{ margin:16px 0; max-width:680px; }
   .plain-list li{
@@ -438,6 +448,7 @@
       <div class="cs-body">
         <aside class="cs-sidebar">
           <span class="cs-sidebar-title">Contents</span>
+          <a href="#summary">Summary</a>
           <a href="#overview">Overview</a>
           <a href="#challenge">The Challenge</a>
           <a href="#solution">Solution</a>
@@ -446,6 +457,15 @@
         </aside>
 
         <div class="cs-content">
+
+          <section class="cs-section video-block" id="summary">
+            <p class="eyebrow">Summary</p>
+            <h2>The decision in about a minute</h2>
+            <div class="video-frame">
+              <video id="sumVideo" controls playsinline preload="metadata" aria-label="Animated summary of the RBAC case study, with voiceover"></video>
+            </div>
+            <p class="video-note">Voiceover. Captions on screen.</p>
+          </section>
 
           <section class="cs-section" id="overview">
             <h2>Overview</h2>
@@ -630,7 +650,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Sidebar scroll-spy
-  const sectionIds = ['overview', 'challenge', 'solution', 'process', 'results'];
+  const sectionIds = ['summary', 'overview', 'challenge', 'solution', 'process', 'results'];
   const sidebarLinks = {};
   sectionIds.forEach(id => {
     sidebarLinks[id] = document.querySelector('.cs-sidebar a[href="#' + id + '"]');
@@ -655,6 +675,50 @@
   window.addEventListener('scroll', onSpyScroll, { passive:true });
   window.addEventListener('resize', onSpyScroll);
   updateSpy();
+</script>
+<script>
+  try {
+    const video = document.getElementById('sumVideo');
+    const root = document.documentElement;
+    const sourceForTheme = theme => {
+      const filename = theme === 'light' ? 'rbac-summary-voice-light.mp4' : 'rbac-summary-voice-dark.mp4';
+      return window.location.protocol === 'file:' ? 'videos/' + filename : '/videos/' + filename;
+    };
+    const initialSource = sourceForTheme(root.getAttribute('data-theme'));
+    let switchSequence = 0;
+    video.src = initialSource;
+    const themeObserver = new MutationObserver(() => {
+      try {
+        const currentTime = video.currentTime;
+        const wasPaused = video.paused;
+        const nextSource = sourceForTheme(root.getAttribute('data-theme'));
+        if(video.getAttribute('src') === nextSource) return;
+        const switchId = ++switchSequence;
+        video.addEventListener('loadedmetadata', () => {
+          try {
+            if(switchId !== switchSequence) return;
+            video.currentTime = Math.min(currentTime, video.duration || currentTime);
+            const resumePlayback = () => {
+              if(switchId === switchSequence && !wasPaused) {
+                video.play().catch(error => console.error('Unable to resume summary video after theme change:', error));
+              }
+            };
+            if(video.seeking) video.addEventListener('seeked', resumePlayback, { once:true });
+            else resumePlayback();
+          } catch(error) {
+            console.error('Unable to restore summary video playback after theme change:', error);
+          }
+        }, { once:true });
+        video.src = nextSource;
+        video.load();
+      } catch(error) {
+        console.error('Unable to switch summary video theme:', error);
+      }
+    });
+    themeObserver.observe(root, { attributes:true, attributeFilter:['data-theme'] });
+  } catch(error) {
+    console.error('Unable to initialize summary video:', error);
+  }
 </script>
 <script>
   (function(){
